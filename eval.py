@@ -56,9 +56,9 @@ if __name__ == "__main__":
         net.cuda()
     net.eval()
     
-    # specify these arguments manually 
-    args.num_labels = 40
-    args.ulb_num_labels = 49600
+    # specify these arguments manually
+    args.num_labels = 399
+    args.ulb_num_labels = None
     args.lb_imb_ratio = 1
     args.ulb_imb_ratio = 1
     args.seed = 0

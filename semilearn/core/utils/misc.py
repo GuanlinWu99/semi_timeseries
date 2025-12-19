@@ -22,7 +22,8 @@ def over_write_args_from_file(args, yml):
     if yml == '':
         return
     with open(yml, 'r', encoding='utf-8') as f:
-        dic = yaml.load(f.read(), Loader=yaml.Loader)
+        yaml_loader = yaml.YAML(typ='safe')
+        dic = yaml_loader.load(f)
         for k in dic:
             setattr(args, k, dic[k])
 

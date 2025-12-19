@@ -1,0 +1,56 @@
+# FixMatch configuration for ALFA time-series dataset with 1D CNN
+algorithm: fixmatch
+save_dir: ./saved_models/alfa
+save_name: fixmatch_alfa_cnn1d_400_0
+resume: True
+load_path: ./saved_models/alfa/fixmatch_alfa_cnn1d_400_0/latest_model.pth
+overwrite: True
+use_tensorboard: True
+use_wandb: False
+
+epoch: 512
+num_train_iter: 524288
+num_eval_iter: 1024
+num_log_iter: 256
+
+num_labels: 399
+batch_size: 64
+eval_batch_size: 256
+
+hard_label: True
+T: 0.5
+p_cutoff: 0.95
+ulb_loss_ratio: 1.0
+uratio: 7
+
+ema_m: 0.999
+
+optim: AdamW
+lr: 0.001
+momentum: 0.9
+weight_decay: 0.0005
+layer_decay: 1.0
+amp: False
+clip: 0.0
+
+net: cnn1d_classifier
+net_from_name: False
+input_size: 35
+seq_len: 25
+
+data_dir: ./data
+dataset: alfa
+num_classes: 7  #(classes: 0, 1, 2, 3, 4, 5, 9)
+num_workers: 4
+seed: 0
+
+world_size: 1
+rank: 0
+multiprocessing_distributed: True
+dist_url: tcp://127.0.0.1:10009
+dist_backend: nccl
+gpu: None
+
+ulb_num_labels: null
+lb_imb_ratio: 1
+ulb_imb_ratio: 1
